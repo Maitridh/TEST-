@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ameya Hatekar | 3D Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="loading">
+    
+    <div id="preloader">
+        <div class="preloader-particles"></div>
+        <div class="glitch-wrapper">
+            <div class="glitch" data-text="SYSTEM READY">SYSTEM READY</div>
+        </div>
+    </div>
+
+    <nav class="glass-nav">
+        <div class="nav-links">
+            <a href="#hero">Home</a>
+            <a href="#about">Systems</a>
+            <a href="#projects">Projects</a>
+            <a href="#skills">Tech</a>
+        </div>
+    </nav>
+
+    <div class="top-controls">
+        <button id="theme-toggle" class="control-btn"><i class="fa-solid fa-sun"></i> Light Mode</button>
+        <button id="mute-btn" class="control-btn"><i class="fa-solid fa-volume-high"></i></button>
+        <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.5">
+    </div>
+
+    <audio id="bg-music" loop>
+        <source src="static/audio/ambient.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="custom-cursor"></div>
+
+    <canvas id="webgl-canvas"></canvas>
+
+    <main id="app-container">
+        
+        <!-- HERO -->
+        <section id="hero" class="section-fullscreen">
+            <div class="hero-content">
+                <h1 class="title-font clean-name">Ameya <br>Hatekar</h1>
+                <h2 class="typewriter sub-headline"></h2>
+                <p class="about-me">
+                   Crafting immersive digital experiences through cutting-edge technologies and interactive 3D worlds. Building next-generation experiences that push the boundaries of gaming and the web.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#projects" class="cyber-btn magnetic">EXPLORE ARSENAL</a>
+                    <a href="https://drive.google.com/file/d/12h-qO3FHBnIM3UYxt8Ur3BGYeAsUB65X/view?usp=drive_link" target="_blank" class="cyber-btn magnetic">RESUME</a>
+                </div>
+            </div>
+            
+            <div class="hero-image-wrapper anti-gravity">
+                <div class="hero-img-inner">
+                    <img src="static/images/mypic.png" alt="Ameya Hatekar" class="hero-profile-pic">
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about" class="section-padding">
+            <div class="glass-card reveal-up">
+                <h2 class="section-title title-font">System <span class="primary-text">Overview</span></h2>
+                <div class="about-grid">
+                    <div class="about-text">
+                        <p>I specialize in bridging the gap between artistic vision and technical implementation. With expertise in Unreal Engine, C++, and 3D pipelines, I build scalable systems for AAA-quality experiences.</p>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <h3 class="primary-text title-font">03+</h3>
+                            <p>Years Experience</p>
+                        </div>
+                        <div class="stat-box">
+                            <h3 class="primary-text title-font">15+</h3>
+                            <p>Projects Deployed</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MARQUEE DIVIDER -->
+        <div class="marquee-divider">
+            <div class="marquee-track">
+                <span>UNREAL ENGINE</span>
+                <span class="dot">◆</span>
+                <span>UNITY</span>
+                <span class="dot">◆</span>
+                <span>BLENDER</span>
+                <span class="dot">◆</span>
+                <span>MAYA</span>
+                <span class="dot">◆</span>
+                <span>C++</span>
+                <span class="dot">◆</span>
+                <span>GAME DESIGN</span>
+                <span class="dot">◆</span>
+                <span>3D PIPELINE</span>
+                <span class="dot">◆</span>
+                <span>METAHUMANS</span>
+                <span class="dot">◆</span>
+                <span>SUBSTANCE PAINTER</span>
+                <span class="dot">◆</span>
+                <span>AAA QUALITY</span>
+                <span class="dot">◆</span>
+                <span>UNREAL ENGINE</span>
+                <span class="dot">◆</span>
+                <span>UNITY</span>
+                <span class="dot">◆</span>
+                <span>BLENDER</span>
+                <span class="dot">◆</span>
+                <span>MAYA</span>
+                <span class="dot">◆</span>
+                <span>C++</span>
+                <span class="dot">◆</span>
+                <span>GAME DESIGN</span>
+                <span class="dot">◆</span>
+                <span>3D PIPELINE</span>
+                <span class="dot">◆</span>
+                <span>METAHUMANS</span>
+                <span class="dot">◆</span>
+                <span>SUBSTANCE PAINTER</span>
+                <span class="dot">◆</span>
+                <span>AAA QUALITY</span>
+                <span class="dot">◆</span>
+            </div>
+        </div>
+
+        <!-- PROJECTS -->
+        <section id="projects" class="section-padding">
+            <h2 class="section-title title-font">Featured <span class="primary-text">Projects</span></h2>
+
+            <div class="fisheye-scroller-wrapper">
+                <div class="fisheye-list" id="fisheyeList">
+
+                    <div class="fisheye-item" data-href="projects/dead-silence.html">
+                        <div class="fisheye-img-wrap">
+                            <img src="static/images/deadsilence.png" alt="Operation Dead Silence">
+                        </div>
+                        <div class="fisheye-info">
+                            <span class="fisheye-engine">Unreal Engine</span>
+                            <h3>Operation Dead Silence</h3>
+                            <p>Enter a dangerous battlefield where every move counts. Find a hidden hard drive inside enemy territory. Fight armed enemies, secure the data, and survive.</p>
+                            <a href="projects/dead-silence.html" class="fisheye-link">View Project →</a>
+                        </div>
+                    </div>
+
+                    <div class="fisheye-item" data-href="projects/jump-quest.html">
+                        <div class="fisheye-img-wrap">
+                            <img src="static/images/jumpquest.png" alt="Jump Quest">
+                        </div>
+                        <div class="fisheye-info">
+                            <span class="fisheye-engine">Unreal Engine</span>
+                            <h3>Jump Quest</h3>
+                            <p>A dynamic 2.5D prototype game where the main character jumps across various objects, evades unique creatures, and explores breathtaking new environments.</p>
+                            <a href="projects/jump-quest.html" class="fisheye-link">View Project →</a>
+                        </div>
+                    </div>
+
+                    <div class="fisheye-item" data-href="projects/lost-in-voids.html">
+                        <div class="fisheye-img-wrap">
+                            <img src="static/images/lostvoids.png" alt="Lost in Voids">
+                        </div>
+                        <div class="fisheye-info">
+                            <span class="fisheye-engine">Unity — 6hr Game Jam</span>
+                            <h3>Lost in Voids</h3>
+                            <p>Ethan finds himself lost within the surreal landscapes of his own dream world. Trapped in an endless loop, he must navigate his subconscious to escape.</p>
+                            <a href="projects/lost-in-voids.html" class="fisheye-link">View Project →</a>
+                        </div>
+                    </div>
+
+                    <div class="fisheye-item" data-href="projects/temporary.html">
+                        <div class="fisheye-img-wrap">
+                            <img src="static/images/temporary.png" alt="Temporary">
+                        </div>
+                        <div class="fisheye-info">
+                            <span class="fisheye-engine">Android — Unity &nbsp;<span class="badge-wip">WIP</span></span>
+                            <h3>Temporary</h3>
+                            <p>An endless runner featuring entirely new user experiences and unique dynamic moves. Built for Android with performance-first design.</p>
+                            <a href="projects/temporary.html" class="fisheye-link">View Project →</a>
+                        </div>
+                    </div>
+
+                    <div class="fisheye-item" data-href="projects/shadow-knight.html">
+                        <div class="fisheye-img-wrap">
+                            <img src="static/images/shadowimage.png" alt="Shadow Knight vs Khaimera">
+                        </div>
+                        <div class="fisheye-info">
+                            <span class="fisheye-engine">UE5 · Maya · Substance Painter</span>
+                            <h3>Shadow Knight vs Khaimera</h3>
+                            <p>Environmental cinematic shots exploring dramatic lighting and dynamic character composition inside Unreal Engine 5.</p>
+                            <a href="projects/shadow-knight.html" class="fisheye-link">View Project →</a>
+                        </div>
+                    </div>
+
+                    <div class="fisheye-item" data-href="projects/lost-horizon.html">
+                        <div class="fisheye-img-wrap">
+                            <img src="static/images/losthorizon.png" alt="Lost Horizon">
+                        </div>
+                        <div class="fisheye-info">
+                            <span class="fisheye-engine">Blender · Unreal Engine 5</span>
+                            <h3>Lost Horizon</h3>
+                            <p>A personal UE5 project inspired by Star Wars, created to practice cinematography, environment design, and the Metahuman workflow.</p>
+                            <a href="projects/lost-horizon.html" class="fisheye-link">View Project →</a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="view-more-container reveal-up">
+                <a href="https://www.artstation.com/ameyhatekar" target="_blank" class="cyber-btn magnetic">VIEW MORE PROJECTS</a>
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section id="skills" class="section-padding">
+            <h2 class="section-title title-font">Tech <span class="primary-text">Arsenal</span></h2>
+            <div class="skills-grid">
+
+                <div class="skill-card-new reveal-up" data-score="85">
+                    <div class="skill-icon-wrap"><i class="fa-solid fa-gamepad"></i></div>
+                    <div class="skill-text">
+                        <h3>Unreal Engine 5</h3>
+                        <p>Blueprints, MetaHumans, Lighting</p>
+                    </div>
+                    <div class="skill-bar-wrap">
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" data-width="85"></div>
+                        </div>
+                        <span class="skill-bar-pct">85%</span>
+                    </div>
+                </div>
+
+                <div class="skill-card-new reveal-up" data-score="80">
+                    <div class="skill-icon-wrap"><i class="fa-brands fa-unity"></i></div>
+                    <div class="skill-text">
+                        <h3>Unity Engine</h3>
+                        <p>C# scripting, 2.5D/3D mechanics</p>
+                    </div>
+                    <div class="skill-bar-wrap">
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" data-width="80"></div>
+                        </div>
+                        <span class="skill-bar-pct">80%</span>
+                    </div>
+                </div>
+
+                <div class="skill-card-new reveal-up" data-score="80">
+                    <div class="skill-icon-wrap"><i class="fa-solid fa-cube"></i></div>
+                    <div class="skill-text">
+                        <h3>Maya / Blender</h3>
+                        <p>3D modeling, Environments</p>
+                    </div>
+                    <div class="skill-bar-wrap">
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" data-width="80"></div>
+                        </div>
+                        <span class="skill-bar-pct">80%</span>
+                    </div>
+                </div>
+
+                <div class="skill-card-new reveal-up" data-score="90">
+                    <div class="skill-icon-wrap"><i class="fa-solid fa-code"></i></div>
+                    <div class="skill-text">
+                        <h3>Programming</h3>
+                        <p>C++, C#, Python, JS</p>
+                    </div>
+                    <div class="skill-bar-wrap">
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" data-width="90"></div>
+                        </div>
+                        <span class="skill-bar-pct">90%</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- EXPERIENCE -->
+        <section id="experience" class="section-padding">
+            <h2 class="section-title title-font">Mission <span class="primary-text">Log</span></h2>
+            <div class="timeline-container">
+                <div class="timeline-line"></div>
+                <div class="timeline-item reveal-up">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <h3>QA Game Tester</h3>
+                        <h4>Highbrow Technology Inc.</h4>
+                        <p>Tested and documented bugs for high-profile game releases, ensuring optimal user experience and seamless gameplay.</p>
+                    </div>
+                </div>
+                <div class="timeline-item reveal-up">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <h3>3D Artist</h3>
+                        <h4>RNH Tech Group</h4>
+                        <p>Created detailed 3D models, textures, and assets for interactive experiences, optimizing meshes for real-time rendering engines.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT / FOOTER -->
+        <footer id="contact">
+            <div class="footer-inner">
+                <h2 class="section-title title-font">Initialize <span class="primary-text">Connection</span></h2>
+                <div class="socials-container">
+                    <a href="https://www.linkedin.com/in/ameyhatekar/" target="_blank" class="social-icon magnetic" aria-label="LinkedIn">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                        <span class="social-label">LinkedIn</span>
+                    </a>
+                    <a href="https://www.artstation.com/ameyhatekar" target="_blank" class="social-icon magnetic" aria-label="ArtStation">
+                        <i class="fa-brands fa-artstation"></i>
+                        <span class="social-label">ArtStation</span>
+                    </a>
+                    <a href="#" target="_blank" class="social-icon magnetic" aria-label="GitHub">
+                        <i class="fa-brands fa-github"></i>
+                        <span class="social-label">GitHub</span>
+                    </a>
+                </div>
+
+                <div class="footer-links">
+                    <a href="#hero">Home</a>
+                    <span>·</span>
+                    <a href="#about">Systems</a>
+                    <span>·</span>
+                    <a href="#projects">Projects</a>
+                    <span>·</span>
+                    <a href="#skills">Tech</a>
+                    <span>·</span>
+                    <a href="#experience">Experience</a>
+                </div>
+
+                <p class="footer-text">© 2026 Ameya Hatekar. Defying Gravity.</p>
+            </div>
+        </footer>
+
+    </main>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+    // --- LENIS SMOOTH SCROLLING ---
+    if (typeof Lenis !== 'undefined') {
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            smooth: true,
+        });
+        function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+        requestAnimationFrame(raf);
+    }
+
+    // --- PRELOADER ---
+    setTimeout(() => {
+        const preloader = document.getElementById('preloader');
+        if (preloader) {
+            preloader.style.opacity = '0';
+            setTimeout(() => {
+                preloader.style.visibility = 'hidden';
+                document.body.classList.remove('loading');
+                initTypewriter();
+            }, 800);
+        }
+    }, 1500);
+
+    function initTypewriter() {
+        const text = "Defying Gravity through Code and Art. Welcome to my creative dimension.";
+        const el = document.querySelector('.typewriter');
+        if (el) {
+            el.innerHTML = '';
+            let i = 0;
+            function type() {
+                if (i < text.length) { el.innerHTML += text.charAt(i); i++; setTimeout(type, 30); }
+            }
+            type();
+        }
+    }
+
+    // --- AUDIO ---
+    let bgMusic = document.getElementById('bg-music');
+    if (!bgMusic) {
+        bgMusic = new Audio("static/audio/ambient.mp3");
+        bgMusic.id = 'bg-music';
+        document.body.appendChild(bgMusic);
+    }
+    bgMusic.loop = true;
+    bgMusic.volume = 0.5;
+    let musicStarted = false;
+
+    const startAudioInteraction = () => {
+        if (!musicStarted) {
+            bgMusic.play().then(() => { musicStarted = true; })
+                .catch(e => console.log("Autoplay blocked.", e));
+        }
+        if (musicStarted) {
+            ['click','touchstart','scroll','keydown'].forEach(evt =>
+                document.removeEventListener(evt, startAudioInteraction));
+        }
+    };
+    ['click','touchstart','scroll','keydown'].forEach(evt =>
+        document.addEventListener(evt, startAudioInteraction, { once: true }));
+
+    const muteBtn = document.getElementById('mute-btn');
+    const volSlider = document.getElementById('volume-slider');
+    if (muteBtn) {
+        muteBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            bgMusic.muted = !bgMusic.muted;
+            muteBtn.innerHTML = bgMusic.muted ? '<i class="fa-solid fa-volume-xmark"></i>' : '<i class="fa-solid fa-volume-high"></i>';
+        });
+    }
+    if (volSlider) {
+        volSlider.addEventListener('input', (e) => {
+            e.stopPropagation();
+            const v = parseFloat(e.target.value);
+            bgMusic.volume = v;
+            if (v > 0 && bgMusic.muted) {
+                bgMusic.muted = false;
+                if (muteBtn) muteBtn.innerHTML = '<i class="fa-solid fa-volume-high"></i>';
+            }
+        });
+    }
+
+    // --- THEME ---
+    const themeBtn = document.getElementById('theme-toggle');
+    if (themeBtn) {
+        themeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            document.body.classList.toggle('light-mode');
+            themeBtn.innerHTML = document.body.classList.contains('light-mode') ?
+                '<i class="fa-solid fa-moon"></i> Dark Mode' : '<i class="fa-solid fa-sun"></i> Light Mode';
+        });
+    }
+
+    // --- MAGNETIC BUTTONS ---
+    document.querySelectorAll('.magnetic').forEach(elem => {
+        elem.addEventListener('mousemove', (e) => {
+            const rect = elem.getBoundingClientRect();
+            const x = e.clientX - rect.left - rect.width / 2;
+            const y = e.clientY - rect.top - rect.height / 2;
+            if (typeof gsap !== 'undefined') {
+                gsap.to(elem, { x: x * 0.3, y: y * 0.3, duration: 0.3, ease: 'power2.out' });
+            }
+        });
+        elem.addEventListener('mouseleave', () => {
+            if (typeof gsap !== 'undefined') {
+                gsap.to(elem, { x: 0, y: 0, duration: 0.5, ease: 'elastic.out(1, 0.3)' });
+            }
+        });
+    });
+
+    // --- CUSTOM CURSOR ---
+    const cursor = document.getElementById('custom-cursor');
+    let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
+    let cursorX = mouseX, cursorY = mouseY;
+
+    function updateCursor() {
+        cursorX += (mouseX - cursorX) * 0.2;
+        cursorY += (mouseY - cursorY) * 0.2;
+        if (cursor) cursor.style.transform = `translate(${cursorX}px, ${cursorY}px)`;
+        requestAnimationFrame(updateCursor);
+    }
+    updateCursor();
+    window.addEventListener('mousemove', (e) => { mouseX = e.clientX; mouseY = e.clientY; });
+    document.querySelectorAll('a, button, .fisheye-item, .skill-card-new, .social-icon').forEach(el => {
+        el.addEventListener('mouseenter', () => { if (cursor) cursor.classList.add('hover'); });
+        el.addEventListener('mouseleave', () => { if (cursor) cursor.classList.remove('hover'); });
+    });
+
+    // --- GSAP SCROLL ---
+    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+        gsap.registerPlugin(ScrollTrigger);
+
+        gsap.to(".hero-content", {
+            scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: 1 },
+            opacity: 0, y: -50
+        });
+        gsap.to(".hero-image-wrapper", {
+            scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: 1 },
+            opacity: 0, y: -50
+        });
+
+        document.querySelectorAll('.reveal-up').forEach(el => {
+            gsap.to(el, { scrollTrigger: { trigger: el, start: "top 85%", toggleClass: "active", once: true } });
+        });
+    }
+
+    // --- SKILL BARS (animate on scroll) ---
+    const skillObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const fills = entry.target.querySelectorAll('.skill-bar-fill');
+                fills.forEach(fill => {
+                    const w = fill.getAttribute('data-width');
+                    fill.style.width = w + '%';
+                });
+                skillObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.3 });
+
+    document.querySelectorAll('.skill-card-new').forEach(card => skillObserver.observe(card));
+
+    // --- FISHEYE SCROLLER EFFECT ---
+    const fisheyeList = document.getElementById('fisheyeList');
+    if (fisheyeList) {
+        const items = fisheyeList.querySelectorAll('.fisheye-item');
+
+        fisheyeList.addEventListener('mousemove', (e) => {
+            const listRect = fisheyeList.getBoundingClientRect();
+            const mouseY = e.clientY - listRect.top;
+
+            items.forEach(item => {
+                const itemRect = item.getBoundingClientRect();
+                const itemCenterY = itemRect.top + itemRect.height / 2 - listRect.top;
+                const dist = Math.abs(mouseY - itemCenterY);
+                const maxDist = 200;
+                const scale = dist < maxDist ? 1 + (1 - dist / maxDist) * 0.08 : 1;
+                const bright = dist < maxDist ? 1 + (1 - dist / maxDist) * 0.15 : 1;
+                item.style.transform = `scaleY(${scale})`;
+                item.style.filter = `brightness(${bright})`;
+                item.style.zIndex = dist < maxDist ? Math.floor((1 - dist / maxDist) * 10) : 0;
+            });
+        });
+
+        fisheyeList.addEventListener('mouseleave', () => {
+            items.forEach(item => {
+                item.style.transform = '';
+                item.style.filter = '';
+                item.style.zIndex = '';
+            });
+        });
+
+        // Click to navigate
+        items.forEach(item => {
+            item.addEventListener('click', () => {
+                const href = item.getAttribute('data-href');
+                if (href) window.location.href = href;
+            });
+        });
+    }
+
+    // --- THREE.JS BACKGROUND ---
+    const bgCanvas = document.getElementById('webgl-canvas');
+    if (bgCanvas && typeof THREE !== 'undefined') {
+        const bgScene = new THREE.Scene();
+        bgScene.fog = new THREE.FogExp2(0x0B0F1A, 0.001);
+
+        const bgCamera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        bgCamera.position.z = 30;
+
+        const bgRenderer = new THREE.WebGLRenderer({ canvas: bgCanvas, alpha: true, antialias: true });
+        bgRenderer.setSize(window.innerWidth, window.innerHeight);
+
+        const isMobile = window.innerWidth < 768;
+        bgRenderer.setPixelRatio(isMobile ? 1 : Math.min(window.devicePixelRatio, 2));
+
+        const particlesCount = isMobile ? 600 : 3500;
+        const posArray = new Float32Array(particlesCount * 3);
+        const colorsArray = new Float32Array(particlesCount * 3);
+        const pearlColors = [0xffffff, 0xfdfdfd, 0xf8f9fa];
+
+        for (let i = 0; i < particlesCount * 3; i += 3) {
+            posArray[i] = (Math.random() - 0.5) * 100;
+            posArray[i+1] = (Math.random() - 0.5) * 100;
+            posArray[i+2] = (Math.random() - 0.5) * 100;
+            const color = new THREE.Color(pearlColors[Math.floor(Math.random() * pearlColors.length)]);
+            colorsArray[i] = color.r; colorsArray[i+1] = color.g; colorsArray[i+2] = color.b;
+        }
+
+        const particlesGeometry = new THREE.BufferGeometry();
+        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+        particlesGeometry.setAttribute('color', new THREE.BufferAttribute(colorsArray, 3));
+
+        const glowTexture = new THREE.CanvasTexture((function() {
+            const c = document.createElement('canvas');
+            c.width = 64; c.height = 64;
+            const ctx = c.getContext('2d');
+            const g = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+            g.addColorStop(0, 'rgba(255,255,255,1)');
+            g.addColorStop(0.3, 'rgba(255,255,255,0.6)');
+            g.addColorStop(0.8, 'rgba(255,255,255,0.1)');
+            g.addColorStop(1, 'rgba(255,255,255,0)');
+            ctx.fillStyle = g;
+            ctx.fillRect(0, 0, 64, 64);
+            return c;
+        })());
+
+        const particlesMaterial = new THREE.PointsMaterial({
+            size: 3.5, sizeAttenuation: false, map: glowTexture,
+            vertexColors: true, transparent: true, opacity: 1,
+            alphaTest: 0.01, depthWrite: false, blending: THREE.AdditiveBlending
+        });
+
+        const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+        bgScene.add(particlesMesh);
+
+        const mouseLight = new THREE.PointLight(0xd16bff, 2, 50);
+        bgScene.add(mouseLight);
+
+        const clock = new THREE.Clock();
+        let mx = window.innerWidth / 2, my = window.innerHeight / 2;
+        window.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+
+        function animate() {
+            requestAnimationFrame(animate);
+            const t = clock.getElapsedTime();
+            particlesMesh.rotation.y = t * 0.02 + mx * 0.0001;
+            particlesMesh.rotation.x = t * 0.01 + my * 0.0001;
+            particlesMesh.position.y = Math.sin(t * 0.5) * 2;
+            const vec = new THREE.Vector3();
+            const pos = new THREE.Vector3();
+            vec.set((mx / window.innerWidth) * 2 - 1, -(my / window.innerHeight) * 2 + 1, 0.5);
+            vec.unproject(bgCamera);
+            vec.sub(bgCamera.position).normalize();
+            const dist = -bgCamera.position.z / vec.z;
+            pos.copy(bgCamera.position).add(vec.multiplyScalar(dist));
+            mouseLight.position.copy(pos);
+            bgRenderer.render(bgScene, bgCamera);
+        }
+        animate();
+
+        window.addEventListener('resize', () => {
+            bgCamera.aspect = window.innerWidth / window.innerHeight;
+            bgCamera.updateProjectionMatrix();
+            bgRenderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    }
+});
+</script>
+</body>
+</html>
